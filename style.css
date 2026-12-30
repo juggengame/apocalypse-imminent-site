@@ -1,0 +1,251 @@
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --night: #15122b;
+  --violet: #241f47;
+  --line: #4a4380;
+  --white: #ffffff;
+  --mist: #c9d3d7;      /* the grey of the logo */
+  --fire: #ff9a3c;
+  --edge: clamp(1rem, 4vw, 4rem);
+  --gap: clamp(5rem, 12vw, 11rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--night);
+  color: var(--white);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html:has(dialog[open]) { overflow: hidden; }
+
+body {
+  margin: 0;
+  font: 400 1.1875rem/1.55 "Jost", "Century Gothic", "Segoe UI", sans-serif;
+}
+
+[hidden] { display: none !important; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+h2, h3 {
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h3 { font-size: clamp(2rem, 4.4vw, 3.75rem); }
+p { text-wrap: pretty; }
+
+a { color: var(--fire); text-underline-offset: 0.2em; }
+a:hover { color: var(--white); }
+
+:focus-visible { outline: 3px solid var(--fire); outline-offset: 4px; }
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip { position: absolute; left: var(--edge); top: -5rem; z-index: 2; padding: 0.75rem 1.25rem; background: var(--night); }
+.skip:focus { top: 1rem; }
+
+.wrap { max-width: 96rem; margin-inline: auto; padding-inline: var(--edge); }
+
+/* One layout for every section: heading on the left, text on the right. */
+.row { display: grid; gap: 1.25rem clamp(2rem, 6vw, 6rem); }
+@media (min-width: 56rem) {
+  .row { grid-template-columns: 1fr 1fr; }
+}
+
+/* Button */
+.button {
+  display: inline-block;
+  padding: 0.95em clamp(1rem, 5vw, 1.5em);
+  background: var(--fire);
+  border: 2px solid var(--fire);
+  color: var(--night);
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+}
+a.button:hover { background: var(--white); border-color: var(--white); color: var(--night); }
+a.button:focus-visible { outline-color: var(--white); }
+.button.pending { background: var(--night); color: var(--white); }
+
+/* First screen */
+/* Wide screens: the name stands in the sky on the right, as in the key art.
+   Upright screens: text first, the picture grows out of the dark below it. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.hero > picture img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 0 75%; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 88%, var(--night)),
+    radial-gradient(ellipse 70% 66% at 72% 14%, rgb(21 18 43 / 0.84) 40%, rgb(21 18 43 / 0.72) 65%, transparent);
+}
+.hero .wrap { position: relative; z-index: 1; width: 100%; max-width: none; padding-block: clamp(1.25rem, 6vh, 4.5rem) 2rem; padding-left: 38%; }
+.logo-stack { display: grid; gap: clamp(0.6rem, 1.6vw, 1.75rem); max-width: min(56rem, 88vh); }
+/* The logo is 1547 units wide: the first word is 868, the second starts at 915 and is 632. */
+.logo-stack span { display: block; overflow: hidden; aspect-ratio: 868 / 100; }
+.logo-stack span:last-child { width: 72.81%; aspect-ratio: 632 / 100; }
+.logo-stack img { width: calc(100% * 1547 / 868); max-width: none; }
+.logo-stack span:last-child img { width: calc(100% * 1547 / 632); margin-left: calc(-100% * 915 / 632); }
+.hero p { font-size: clamp(1.125rem, 1.9vw, 1.75rem); line-height: 1.35; margin-block: clamp(0.75rem, 3.5vh, 2.25rem); }
+.hero .hook { margin-bottom: 0; }
+.hero .what { margin-top: 0.35rem; color: var(--mist); }
+.keep { display: inline-block; }
+.hero .action { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(0.75rem, 3vw, 1.75rem); margin: 0; }
+/* Phones held sideways: the text needs most of the height, so the shade does too. */
+@media (max-height: 34rem) and (min-aspect-ratio: 4/5) {
+  .hero::after { background: linear-gradient(to right, transparent 22%, rgb(21 18 43 / 0.84) 42%); }
+}
+@media (max-aspect-ratio: 4/5) {
+  .hero { flex-direction: column-reverse; justify-content: flex-end; }
+  .hero::after { background: linear-gradient(transparent 92%, var(--night)); }
+  .hero .wrap { padding: clamp(1.25rem, 4vh, 3rem) var(--edge) 0; }
+  .hero p { font-size: clamp(1.1875rem, 3vw, 1.75rem); }
+  .logo-stack { gap: 0.7rem; max-width: 40rem; }
+  .hero > picture { display: flex; flex: 1 0 auto; width: 100%; margin-top: -8vw; }
+  .hero > picture img {
+    position: static;
+    height: auto;
+    min-height: min(121vw, 66vh);
+    max-height: 80vh;
+    object-position: 0 60%;
+    -webkit-mask-image: linear-gradient(transparent, #000 30%);
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
+}
+.date { font-size: clamp(1.25rem, 2.1vw, 1.875rem); font-weight: 500; }
+
+/* Trailer */
+.trailer { margin-top: clamp(2rem, 5vw, 5rem); }
+.trailer-frame { position: relative; aspect-ratio: 16 / 9; background: var(--violet); overflow: hidden; }
+.trailer-frame img, .trailer-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.trailer-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.6em 1em;
+  background: var(--night);
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.trailer-play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.trailer-play:focus-visible { outline-offset: -6px; }
+/* The round play button. The label stays for screen readers. */
+.trailer-play .trailer-label { inset: 0; margin: auto; width: clamp(4.5rem, 11vw, 9rem); height: clamp(4.5rem, 11vw, 9rem); padding: 0; border-radius: 50%; background: var(--fire); font-size: 0; }
+.trailer-play .trailer-label::after { content: ""; position: absolute; inset: 0; background: var(--night); clip-path: polygon(38% 28%, 38% 72%, 74% 50%); }
+.trailer-play:hover .trailer-label { background: var(--white); }
+
+/* What it is */
+.about, .shots, .wishlist, .facts { margin-top: var(--gap); }
+.wishlist { padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--violet); }
+.wishlist .lead + p { margin-top: 1.75rem; }
+.lead { font-size: clamp(1.375rem, 2.3vw, 2.125rem); line-height: 1.38; }
+.block { margin-top: clamp(3rem, 6vw, 6rem); align-items: center; }
+.block p { max-width: 36rem; margin-top: 1.25rem; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.5; }
+
+/* Screenshots */
+.shots ul { display: grid; gap: clamp(0.5rem, 1vw, 1rem); margin-top: clamp(1.5rem, 3vw, 3rem); }
+/* Two across. With an odd number, the first one takes the full width. */
+@media (min-width: 38rem) {
+  .shots ul { grid-template-columns: 1fr 1fr; }
+  .shots li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
+.shots li a { display: block; }
+.shots li a:hover { outline: 3px solid var(--white); }
+.shots li a:focus-visible { outline: 3px solid var(--fire); }
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--night);
+  color: var(--white);
+}
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer-stage { display: grid; place-items: center; min-height: 0; padding: clamp(0px, 2vw, 2rem); }
+.viewer-stage picture { display: contents; }
+.viewer-stage img { width: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+.viewer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem var(--edge) 1rem; }
+.viewer-bar p { margin-right: auto; font-variant-numeric: tabular-nums; }
+.viewer-bar button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--line);
+  background: var(--violet);
+  color: var(--white);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.viewer-bar button:hover { border-color: var(--white); }
+
+/* Facts */
+.sheet { border-top: 1px solid var(--line); }
+.sheet div { display: grid; gap: 0 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.sheet dt { color: var(--mist); }
+.sheet dd { font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.35; }
+@media (min-width: 30rem) { .sheet div { grid-template-columns: 9.5rem 1fr; align-items: baseline; } }
+
+/* Press kit and footer */
+.press { margin-top: var(--gap); padding-block: clamp(3rem, 5vw, 4.5rem); background: var(--violet); }
+.press p { overflow-wrap: anywhere; }
+.press .contact { margin-top: 1.5rem; }
+.footer { padding-block: 2.5rem; color: var(--mist); font-size: 1.0625rem; }
+.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 3rem; }
+
+/* Press page */
+.press-page { padding-block: clamp(1.5rem, 4vw, 3rem) var(--gap); }
+.press-page h1 { margin-top: clamp(2.5rem, 6vw, 5rem); font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+.press-page h1 + .lead { margin-top: 1.25rem; max-width: 44rem; }
+.press-page .all { margin-top: 1.75rem; }
+.press-page section { margin-top: clamp(3.5rem, 8vw, 7rem); }
+.press-page h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); }
+.press-page .home { display: block; max-width: 26rem; }
+.logo-panel { padding: clamp(2rem, 7vw, 6rem) clamp(1rem, 5vw, 5rem); background: var(--violet); }
+.files { display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; margin-top: 1rem; }
+.files > *, .home { padding-block: 0.4rem; }
+.press-page .lead + .sheet { margin-top: 2rem; }
+.pictures { display: grid; gap: 2rem clamp(1rem, 2vw, 2rem); margin-top: 1.75rem; }
+.art { display: grid; gap: 2rem clamp(1rem, 2vw, 2rem); margin-top: 1.75rem; align-items: end; }
+.logo-panel { margin-top: 1.75rem; }
+@media (min-width: 38rem) {
+  .pictures { grid-template-columns: 1fr 1fr; }
+  .art { grid-template-columns: 2560fr 972fr; }   /* both pictures at one height */
+}
+@media (min-width: 70rem) { .pictures { grid-template-columns: 1fr 1fr 1fr; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .trailer-label, .viewer-bar button { transition: background-color 0.15s, border-color 0.15s; }
+}
