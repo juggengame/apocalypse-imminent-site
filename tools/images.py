@@ -12,7 +12,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "img"
-SIZES = {"city": (1100, 618), "hero": (2560, 1440), "hero-tall": (1080, 1312), "key": (2560, 1440), "key-tall": (1080, 1600), "og": (1200, 630)}
+SIZES = {"city": (1100, 618), "perks": (1330, 748), "hero": (2560, 1440), "hero-tall": (1080, 1312), "key": (2560, 1440), "key-tall": (1080, 1600), "og": (1200, 630)}
 
 
 def make_zip():

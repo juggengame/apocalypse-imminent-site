@@ -35,7 +35,8 @@ Replace a picture with a file of the same name and size, then update its .webp c
 | `hero-tall.jpg` (first screen on phones, no name on it) | 1080 x 1312 |
 | `key.jpg`, `key-tall.jpg` (press kit, with the name) | 2560 x 1440, 1080 x 1600 |
 | `og.jpg` (shown when someone shares the link) | 1200 x 630 |
-| `shot1.jpg` to `shot3.jpg` | 1920 x 1080 |
+| `shot1.jpg` to `shot8.jpg` | 1920 x 1080 |
+| `perks.jpg` (the perk cards, cut from `shot6.jpg`) | 1330 x 748 |
 | `city.jpg` (the skyline, cut from `hero.jpg`) | 1100 x 618 |
 | `trailer.jpg` (a frame from the trailer, shown before it plays) | 1920 x 1080 |
 
@@ -48,7 +49,7 @@ On wide screens the logo, the text and the button stand in the sky on the right,
 
 After the swap, check the `alt="..."` text next to each picture in `index.html` and `press/index.html`. It should say what the real picture shows.
 
-To add a screenshot, put `shot4.jpg` in `img/`, run the script, and copy one `<li>` block in the Screenshots part of both pages.
+To add a screenshot, put `shot9.jpg` in `img/`, run the script, and copy one `<li>` block in the Screenshots part of both pages.
 
 The facts appear in three places: `index.html`, `press/index.html` and `press/fact-sheet.txt`. Change all three together.
 
