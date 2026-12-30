@@ -211,7 +211,7 @@ a.button:focus-visible { outline-color: var(--white); }
 }
 .viewer-bar button:hover { border-color: var(--white); }
 
-/* Facts */
+/* More info */
 .sheet { border-top: 1px solid var(--line); }
 .sheet div { display: grid; gap: 0 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .sheet dt { color: var(--mist); }
