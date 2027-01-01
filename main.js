@@ -3,7 +3,7 @@
    ------------------------------------------------------------------ */
 const STEAM_LIVE = false;   // set to true when the Steam page is public
 const STEAM_URL = "https://store.steampowered.com/app/6021630/";
-const YOUTUBE_ID = "K2kB7Dpe6UU";  // the part after "watch?v=", for example "abc123DEF45". Empty: no trailer on the page
+const YOUTUBE_ID = "t1GsvkwzCdA";  // the part after "watch?v=", for example "abc123DEF45". Empty: no trailer on the page
 const CONTACT_EMAIL = "press@apocalypseimminent.com";  // shown on the main page and in the press kit
 /* ------------------------------------------------------------------ */
 
